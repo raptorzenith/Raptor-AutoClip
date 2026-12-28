@@ -20,3 +20,5 @@ Aucun transfert. Le dossier local décrit dans [l’intégration](docs/RAPTOR_HU
 `raptor-autoclip` fonctionne indépendamment du Hub. [Manifeste de développement](raptor.json) sans paquet. [Limites](RAPTOR_HUB_STATUS.md).
 
 [Licence MIT](LICENSE) pour AutoClip. Les outils et modèles externes conservent leurs licences.
+
+Dans Montage, utiliser Début, Milieu ou Fin pour comparer les deux cadrages. Après modification du cadre ou des bornes, cliquer à nouveau pour actualiser les images.

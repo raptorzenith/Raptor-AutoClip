@@ -11,6 +11,7 @@ namespace AutoClip;
 
 public class Studio : Window
 {
+    readonly Image wide = new() { Height = 216, Width = 384 }, tall = new() { Height = 216, Width = 122 };
     readonly Editor editor = new();
     readonly StackPanel body = new() { Spacing = 12, Margin = new Thickness(24) };
     readonly TextBlock status = Label("MP4 · MKV");
@@ -121,6 +122,15 @@ public class Studio : Window
                 var c = Plan(); editor.Pin(Selected, c.Start, c.End); Refresh(); return Task.CompletedTask;
             })));
         body.Children.Add(context);
+        Row(Button("Début", "Start", () => Run(ct => Preview(0, ct))),
+            Button("Milieu", "Middle", () => Run(ct => Preview(1, ct))),
+            Button("Fin", "End", () => Run(ct => Preview(2, ct))));
+        Row(wide, tall);
+        start.ValueChanged += (_, _) => ClearFrames();
+        end.ValueChanged += (_, _) => ClearFrames();
+        focus.ValueChanged += (_, _) => ClearFrames();
+        Closed += (_, _) => ClearFrames();
+        ClearFrames();
         Heading("05   Exports", "05   Exports");
         Row(ratio, subtitles, Button("Exporter en MP4…", "Export MP4…", () => Run(Export)));
         Translate();
@@ -177,8 +187,35 @@ public class Studio : Window
             }), ct);
         Refresh();
     }
+    void ClearFrames()
+    {
+        foreach (var image in new[] { wide, tall })
+        {
+            var previous = image.Source as IDisposable;
+            image.Source = null;
+            image.IsVisible = false;
+            previous?.Dispose();
+        }
+    }
+
+    async Task Preview(int position, CancellationToken ct)
+    {
+        var clip = Plan();
+        int x = (int)focus.Value!;
+        var source = editor.Current!.Source;
+        var landscape = await Media.Preview(source, clip, position, false, x, ct);
+        var portrait = await Media.Preview(source, clip, position, true, x, ct);
+        ct.ThrowIfCancellationRequested();
+        ClearFrames();
+        wide.Source = new Avalonia.Media.Imaging.Bitmap(new MemoryStream(landscape));
+        tall.Source = new Avalonia.Media.Imaging.Bitmap(new MemoryStream(portrait));
+        wide.IsVisible = tall.IsVisible = true;
+        tall.BringIntoView();
+    }
+
     void Refresh()
     {
+        ClearFrames();
         context.Text = "";
         cards.SelectedIndex = -1;
         var p = editor.Current;

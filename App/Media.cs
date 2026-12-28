@@ -133,19 +133,40 @@ public static class Media
         return result;
     }
 
+    static string FrameFilter(bool portrait, int focus)
+    {
+        string size = portrait ? "1080:1920" : "1920:1080";
+        return $"scale={size}:force_original_aspect_ratio=increase,crop={size}:(iw-ow)*{focus}/100:(ih-oh)/2,setsar=1";
+    }
+
+    public static async Task<byte[]> Preview(Source source, Clip clip, int position, bool portrait, int focus, CancellationToken ct)
+    {
+        if (clip.Start < 0 || clip.Start >= clip.End || clip.End > source.Duration ||
+            position is < 0 or > 2 || focus is < 0 or > 100) throw new ArgumentOutOfRangeException();
+        using var read = source.Lock();
+        long duration = clip.End - clip.Start;
+        long offset = position switch { 0 => 0, 1 => duration / 2, _ => Math.Max(0, duration - 100_000) };
+        string size = portrait ? "270:480" : "480:270";
+        byte[] image = await Run("ffmpeg", ct, ["-nostdin","-v","error",..Input,"-ss",Seconds(clip.Start+offset),
+            "-i",source.Path,"-t",Seconds(duration-offset),"-map","0:V:0","-frames:v","1",
+            "-vf",FrameFilter(portrait,focus)+",scale="+size,"-c:v","png","-f","image2pipe","pipe:1"]);
+        if (image.Length == 0) throw new InvalidDataException("Image indisponible / No frame");
+        return image;
+    }
+
     public static async Task Render(Source source, int track, Clip clip, string output, bool portrait, int focus, CancellationToken ct)
     {
         using var read = source.Lock();
         if (clip.Start < 0 || clip.End > source.Duration || clip.Start >= clip.End || focus is < 0 or > 100)
             throw new ArgumentOutOfRangeException(nameof(clip));
         if (File.Exists(output)) throw new IOException("Existe déjà / Already exists");
-        string size = portrait ? "1080:1920" : "1920:1080";
+
         string temp = output + "." + Guid.NewGuid() + ".mp4";
         try
         {
             await Run("ffmpeg", ct, ["-nostdin","-v","error","-n",..Input,"-ss",Seconds(clip.Start),"-i",source.Path,
                 "-t",Seconds(clip.End-clip.Start),"-map","0:V:0","-map",$"0:a:{track}?","-map_metadata","-1","-map_chapters","-1",
-                "-vf",$"scale={size}:force_original_aspect_ratio=increase,crop={size}:(iw-ow)*{focus}/100:(ih-oh)/2,setsar=1",
+                "-vf",FrameFilter(portrait,focus),
                 "-pix_fmt","yuv420p","-c:v","libx264","-preset","veryfast","-c:a","aac",temp]);
             var check = await Probe(temp, ct);
             if (Math.Abs(check.Duration - (clip.End - clip.Start)) > 150000 || source.Tracks > 0 && check.Tracks != 1)

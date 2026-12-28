@@ -13,7 +13,7 @@ public class SessionTests(ITestOutputHelper output)
         try
         {
             string file = Path.Combine(dir.FullName, "silent.mp4");
-            await Media.Run("ffmpeg", default, "-v", "error", "-f", "lavfi", "-i", "color=d=5", file);
+            await Media.Run("ffmpeg", default, "-v", "error", "-f", "lavfi", "-i", "testsrc2=d=5:s=320x180", file);
             var editor = new Editor(dir.FullName);
             await editor.Open(file, default);
             await editor.Analyze(0, "", "auto", 60, new Progress<int>(), default);
@@ -25,6 +25,19 @@ public class SessionTests(ITestOutputHelper output)
             await restored.Open(file, default);
             Assert.True(Assert.Single(restored.Current!.Clips).Pinned);
             await Media.Render(restored.Source!, 0, restored.Current.Clips[0], Path.Combine(dir.FullName, "out.mp4"), false, 50, default);
+            var plan = restored.Current.Clips[0];
+            foreach (int point in new[] { 0, 1, 2 })
+            {
+                foreach (bool vertical in new[] { false, true })
+                {
+                    var bytes = await Media.Preview(restored.Source!, plan, point, vertical, 50, default);
+                    Assert.Equal(vertical ? 270 : 480, System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16)));
+                    Assert.Equal(vertical ? 480 : 270, System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20)));
+                }
+            }
+            Assert.NotEqual(await Media.Preview(restored.Source!, plan, 1, true, 0, default),
+                await Media.Preview(restored.Source!, plan, 1, true, 100, default));
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Media.Preview(restored.Source!, plan, 0, true, 50, new CancellationToken(true)));
             File.AppendAllText(file, "change");
             Assert.Throws<IOException>(() => restored.Source!.Lock());
         }

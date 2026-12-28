@@ -15,3 +15,5 @@ No uploads. Purging temporary speech files keeps exports and local indexes, whic
 `raptor-autoclip` runs independently. The [development manifest](raptor.json) has no packages. See [integration status](RAPTOR_HUB_STATUS.md).
 
 [MIT License](LICENSE) for AutoClip. External tools and models retain their own licenses.
+
+In Edit, use Start, Middle or End to compare both frames. Click again after adjusting the crop or clip boundaries.

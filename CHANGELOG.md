@@ -8,3 +8,5 @@
 
 - Première application locale Windows, analyse RMS, transcription Whisper et correction des répétitions à la jointure.
 - Épingles persistantes, écoute, recadrage horizontal, export MP4 double et SRT.
+
+- Comparaison locale des cadrages 16:9 et 9:16 à trois instants, sans image sur disque. Publication du code sous MIT.

@@ -1,6 +1,6 @@
 # Raptor AutoClip
 
-État : Alpha locale 0.1.0-alpha.1
+État : Alpha publique (sources) 0.1.0-alpha.1
 Priorité : 1
 Difficulté : 5/5
 Technologies : C# · .NET 10 LTS · Avalonia UI · MVVM partiel · xUnit
@@ -17,6 +17,10 @@ Windows x64, i5-12400F, 32 Go, SDK 10.0.401. Restauration verrouillée, audit Nu
 - 3 600 s synthétiques, 160 × 90 à 5 i/s, AAC mono. 3 600 mesures en 6,280 s sans transcription. Pic à 1 800 s, début proposé à 1 788 s. Premier générateur trop lent interrompu puis remplacé par un sinus retardé.
 - Voix SAPI synthétique française sur 8 puis 36 s, Whisper tiny CPU. Les deux phrases apparaissent dans le contexte. Doublon à la jonction de 30 s reproduit et corrigé. Comparaison exacte des deux phrases réussie. Sans audio, ajout manuel, annulation, réouverture et export vérifiés. Refus des URL, collisions et source modifiée.
 
+## Aperçus et publication
+
+Dépôt public [raptorzenith/Raptor-AutoClip](https://github.com/raptorzenith/Raptor-AutoClip) vérifié sans authentification. Licence MIT. Recette Release complète relancée, 10/10. Les six images PNG en mémoire (début, milieu, 100 ms avant la fin, deux ratios) ont les dimensions attendues. Test de déplacement horizontal, annulation et refus après changement de source. Contrôle visuel interactif restant. Dernière analyse de 3 600 secondes en 6,821 s, sans Whisper.
+
 ## Reprise
 
-Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter aperçus côte à côte, sauvegarde du cadre, reprise par bloc et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Code sous licence MIT. Recette requise avant distribution binaire.
+Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter sauvegarde du cadre, reprise par bloc et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Code sous licence MIT. Recette requise avant distribution binaire.
