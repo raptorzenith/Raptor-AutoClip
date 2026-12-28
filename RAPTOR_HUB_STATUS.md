@@ -1,0 +1,9 @@
+# Raptor AutoClip — intégration prévue
+
+2026-12-28 · raptor-autoclip · [Schéma 1.0 épinglé](https://github.com/raptorzenith/Raptor-Catalog/blob/be00e36ad9a082272e4870dd1c1c536f52e78725/schemas/raptor.schema.json) · [Contrat du Hub](https://github.com/raptorzenith/Raptor-Hub/blob/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/docs/RAPTOR_HUB.md)
+
+Préparation du manifeste de développement. Contrôle structurel via le validateur du catalogue, voir [procédure](docs/DEVELOPMENT.md). Aucune interaction réelle avec le Hub. Toutes les capacités sont désactivées. Restent à tester la compilation, les ressources, les arguments, le paquet autonome, la mise à jour, les données et le cycle complet en VM avec le Hub. Limite à lever — CPU x64 en premier, tester 8 Go et 16 Go, GPU facultatif.
+
+## Contrôle local du 28 décembre 2026
+
+0.1.0-alpha.1, validation réussie via Node 22.23.2 et le validateur officiel épinglé. Révisions distantes des deux projets identiques aux références. Guides INTEGRATION absents de cette révision, profil de découverte provisoire. Fenêtre autonome, --version et --check-health vérifiés. Aucun paquet ni test réel dans le Hub. Voir PROJECT_STATUS.md pour la recette locale.

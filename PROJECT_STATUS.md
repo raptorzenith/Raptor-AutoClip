@@ -1,0 +1,22 @@
+# Raptor AutoClip
+
+État : Alpha locale 0.1.0-alpha.1
+Priorité : 1
+Difficulté : 5/5
+Technologies : C# · .NET 10 LTS · Avalonia UI · MVVM partiel · xUnit
+Progression : 10 tests réussis, recette partielle
+Compatibilité : Manifeste de développement validé
+Mise à jour : 2026-12-28
+
+## Preuves
+
+Windows x64, i5-12400F, 32 Go, SDK 10.0.401. Restauration verrouillée, audit NuGet transitif sans alerte signalée, compilation Release et ouverture de la fenêtre vérifiées. Dernière recette complète via `dotnet test --no-restore -c Release --logger "console;verbosity=detailed"` avec les variables de [développement](docs/DEVELOPMENT.md). 10/10 dont les quatre scénarios multimédias activés.
+
+- MP4 synthétique 90 s, 320 × 180, 25 i/s. Trois groupes pour 2, 40, 42 et 89 s. Début à zéro, fin bornée, original inchangé par SHA-256. Cinq analyses RMS sans Whisper en parallèle des autres tests, médiane 0,183 s, pire 0,206 s, soit 0,0020 et 0,0023 fois la durée.
+- Coupe 1 à 4 s, sorties 1920 × 1080 et 1080 × 1920. Flash et bip à 1 000 ms dans chaque flux décodé par FFmpeg, écart apparent nul à la résolution de 40 ms. Horloges de flux à vérifier avec un deuxième lecteur indépendant.
+- 3 600 s synthétiques, 160 × 90 à 5 i/s, AAC mono. 3 600 mesures en 6,280 s sans transcription. Pic à 1 800 s, début proposé à 1 788 s. Premier générateur trop lent interrompu puis remplacé par un sinus retardé.
+- Voix SAPI synthétique française sur 8 puis 36 s, Whisper tiny CPU. Les deux phrases apparaissent dans le contexte. Doublon à la jonction de 30 s reproduit et corrigé. Comparaison exacte des deux phrases réussie. Sans audio, ajout manuel, annulation, réouverture et export vérifiés. Refus des URL, collisions et source modifiée.
+
+## Reprise
+
+Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter aperçus côte à côte, sauvegarde du cadre, reprise par bloc et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Aucune diffusion publique tant que la licence reste à confirmer et la recette incomplète.

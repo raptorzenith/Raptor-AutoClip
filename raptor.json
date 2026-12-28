@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "id": "raptor-autoclip",
+  "name": "Raptor AutoClip",
+  "version": "0.1.0-alpha.1",
+  "author": "RaptorZenith",
+  "publisher": "RAPTOR",
+  "type": "desktop",
+  "category": "multimedia",
+  "status": "development",
+  "channel": "alpha",
+  "description": {
+    "fr": "Extraire les temps forts d’un enregistrement autorisé et les décliner pour plusieurs écrans.",
+    "en": "Find highlights in local recordings and frame them for different screens."
+  },
+  "repository": null,
+  "license": null,
+  "platforms": [
+    "windows-x64"
+  ],
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "assets": {
+    "screenshots": []
+  },
+  "distribution": {
+    "provider": "none",
+    "packages": []
+  },
+  "capabilities": {
+    "portable": false,
+    "installable": false,
+    "launchable": false,
+    "updatable": false,
+    "uninstallable": false,
+    "repairable": false,
+    "requiresAdmin": false,
+    "offline": false
+  },
+  "dependencies": [],
+  "links": {
+    "documentation": "docs/RAPTOR_HUB.md",
+    "changelog": "CHANGELOG.md"
+  }
+}

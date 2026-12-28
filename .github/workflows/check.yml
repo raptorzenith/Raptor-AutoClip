@@ -1,0 +1,30 @@
+name: Check AutoClip
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/checkout@v4
+        with:
+          repository: raptorzenith/Raptor-Catalog
+          ref: be00e36ad9a082272e4870dd1c1c536f52e78725
+          path: local/catalog
+          persist-credentials: false
+      - working-directory: local/catalog
+        run: |
+          npm ci --ignore-scripts
+          node scripts/validate.mjs ../../raptor.json
+      - run: dotnet restore --locked-mode
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet test -c Release --no-build --filter "FullyQualifiedName~DomainTests|FullyQualifiedName~RejectUrl"

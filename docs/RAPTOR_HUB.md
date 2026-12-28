@@ -1,0 +1,17 @@
+# Raptor AutoClip — intégration prévue
+
+[Schéma 1.0 épinglé](https://github.com/raptorzenith/Raptor-Catalog/blob/be00e36ad9a082272e4870dd1c1c536f52e78725/schemas/raptor.schema.json) · [Contrat du Hub](https://github.com/raptorzenith/Raptor-Hub/blob/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/docs/RAPTOR_HUB.md)
+
+`raptor-autoclip` · desktop · multimedia · cible Windows x64 · langues prévues FR/EN. Le canal alpha indique une intention. Version alpha locale, licence et dépôt non renseignés. Aucun paquet, aucune dépendance installée ou action disponible. Étudier FFmpeg et ffprobe en processus isolés, whisper.cpp local, index JSON atomique.
+
+## Cycle prévu
+
+1. Préférer une application autonome par utilisateur. Tester un EXE portable x64 pour le Hub. Si des ressources annexes sont indispensables, proposer un ZIP ou un installateur séparé sur GitHub et attendre un format compatible. Ne pas supposer que le Hub installe un ZIP.
+2. Prévoir --version, --help, --raptor-info (JSON sans secret), --check-health, --open-settings et --open-data-folder. Comparer version locale, manifeste et SemVer. Détecter une installation existante et éviter les raccourcis multiples. Documenter les codes de retour après implémentation.
+3. Vérifier origine HTTPS autorisée, signature du catalogue, canal, taille, chemins et SHA-256 avant lancement ou mise à jour facultative. Aucune commande arbitraire. Coordonner le verrou d’instance, demander avant fermeture, sauvegarder, migrer et contrôler la santé. En cas d’échec, restaurer programme et données.
+4. Isoler configuration, données, journaux expurgés, cache et sauvegardes dans %LOCALAPPDATA%\Raptor\raptor-autoclip\. Conserver les rushes en lecture seule et purger les extraits temporaires sur demande. Aucune voix ni image envoyée par défaut. Réparer uniquement les binaires authentifiés. À la désinstallation préserver les données, sauf confirmation explicite distincte.
+5. Préparer dans assets/raptor une icône 512 × 512, SVG si disponible, bannière 1920 × 600, couverture 600 × 800 et captures réelles. En VM tester installation, lancement autonome, détection, mise à niveau, panne, restauration, réparation et retrait. Soumettre séparément la source à la revue du catalogue signé.
+
+## Alpha locale 0.1.0-alpha.1
+
+Le manifeste pilote la version MSBuild. --version, --raptor-info, --help et --check-health sont disponibles. Ce dernier contrôle la présence de ffmpeg et ffprobe dans le PATH. Succès 0, dépendance absente 1, argument inconnu 2. Lancement par scripts/Start.cmd après restauration. Les sous-dossiers data et cache contiennent respectivement les index JSON v1 avec copie .bak et les extraits temporaires. Pas de mise à jour, réparation ou désinstallation gérée. Conserver data lors du remplacement du code.

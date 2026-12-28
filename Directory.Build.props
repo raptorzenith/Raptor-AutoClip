@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <ManifestText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)raptor.json'))</ManifestText>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match('$(ManifestText)', '&quot;version&quot;\s*:\s*&quot;([^&quot;]+)').Groups[1].Value)</Version>
+  </PropertyGroup>
+</Project>
