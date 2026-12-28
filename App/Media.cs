@@ -81,11 +81,12 @@ public static class Media
     }
 
     public static async Task<Analysis> Analyze(Source source, int track, string model, string lang,
-        IProgress<int> progress, CancellationToken ct, string? checkpoint = null)
+        IProgress<int> progress, CancellationToken ct, string? checkpoint = null, string? laughterModel = null)
     {
         using var read = source.Lock();
         var result = new Analysis(source.Duration, [], []);
         if (source.Tracks == 0) return result;
+        using var detector = laughterModel == null ? null : await Task.Run(() => new Laughter(laughterModel), ct);
         Directory.CreateDirectory(Cache);
         if (checkpoint != null && File.Exists(checkpoint))
         {
@@ -100,6 +101,8 @@ public static class Media
             byte[] pcm = await Run("ffmpeg", ct, ["-nostdin","-v","error",..Input,"-ss",Seconds(from),
                 "-i",source.Path,"-t",Seconds(length),"-map",$"0:a:{track}","-af","aresample=16000:async=1:first_pts=0",
                 "-ac","1","-f","s16le","pipe:1"]);
+            if (detector != null)
+                result.AddLaughter(await Task.Run(() => detector.Detect(pcm, ct), ct), from, start);
             int skip = (int)((start - from) * 32000 / Second);
             for (int i = skip; i < length * 32000 / Second; i += 32000)
             {

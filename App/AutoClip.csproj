@@ -1,9 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><RuntimeIdentifiers>win-x64</RuntimeIdentifiers><OutputType>Exe</OutputType></PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.24"/>
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24"/>
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24"/>
-    <None Include="../raptor.json" CopyToOutputDirectory="PreserveNewest"/>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+    <None Include="../raptor.json" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Include="../raptor.json" LogicalName="raptor.json" />
+    <EmbeddedResource Include="$(NoticesFile)" LogicalName="notices.txt" Condition="Exists('$(NoticesFile)')" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
   </ItemGroup>
 </Project>

@@ -13,3 +13,7 @@ Depuis la racine, utiliser dotnet restore --locked-mode puis dotnet test -c Rele
 Pour la recette complète, placer les outils externes sur PATH. Définir AUTOCLIP_MEDIA=1 et AUTOCLIP_HOUR=1. AUTOCLIP_MODEL pointe vers le modèle tiny et AUTOCLIP_SPEECH vers un MP4 synthétique de 36 secondes. Utiliser une voix française SAPI disant « Voici une belle surprise. Nous avons gagné la partie. » à partir de 28 s et AUTOCLIP_CHECK_FR=1 pour tester le texte exact. Le résultat peut varier selon la voix. Exécuter dotnet test -c Release --logger "console;verbosity=detailed". Aucun média de test suivi par Git.
 
 Pour le catalogue cloné dans local/catalog, se placer dans ce dossier puis exécuter npm ci --ignore-scripts et node scripts/validate.mjs ../../raptor.json.
+
+## Alpha 2
+
+Définir AUTOCLIP_YAMNET avec le chemin absolu du modèle vérifié pour activer le test ONNX. Préparer local/Core.cs depuis https://raw.githubusercontent.com/raptorzenith/Raptor-Hub/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/Core.cs comme dans le workflow avant scripts/Package.ps1. Le projet isolé scripts/HubContract contrôle l’empreinte du code source, puis appelle Product.Validate sur le fichier et son URL. Un refus est attendu à cette révision. Ne pas modifier le valideur. Requalifier à chaque changement de contrat.

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../local/Core.cs" Link="Core.cs"/>
+    <Reference Include="NuGet.Versioning" HintPath="$(MSBuildBinPath)/NuGet.Versioning.dll"/>
+  </ItemGroup>
+  <Target Name="CheckHub" BeforeTargets="CoreCompile">
+    <GetFileHash Files="../../local/Core.cs" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="CoreHash" />
+    </GetFileHash>
+    <Error Condition="'$(CoreHash)' != 'B00C072D5D4544318E51823B0B9261DEACCD7BC1ABED11F66E55AB434351E48F'" Text="Unexpected Hub revision"/>
+  </Target>
+</Project>

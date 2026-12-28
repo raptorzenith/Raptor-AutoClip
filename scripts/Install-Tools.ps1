@@ -1,5 +1,5 @@
 # Optional, per-copy installation. Never run by AutoClip.
-param([switch]$Speech,[string]$OfflineFolder)
+param([switch]$Speech,[switch]$Laughs,[string]$OfflineFolder)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $base=Join-Path $PSScriptRoot 'tools'
@@ -33,5 +33,11 @@ if ($Speech -and !(Test-Path "$base/whisper")) {
   [IO.Directory]::Move("$stage/w/Release","$base/whisper")
   Remove-Item -LiteralPath "$stage/w.zip"
 }
-& "$PSScriptRoot/AutoClip.exe" --check-health
+if ($Laughs -and !(Test-Path "$base/yamnet.onnx")) {
+  Get-VerifiedFile 'https://huggingface.co/zeropointnine/yamnet-onnx/resolve/ac2ca3bd45d12ec1f19f1144205ea529b4e9dedf/yamnet.onnx' 'yamnet.onnx' '1510041DCE24A2E9E84EC546807AC408AE496DA6D1ED41BC3CCBA649623F8E19'
+  Move-Item -LiteralPath "$stage/yamnet.onnx" -Destination "$base/yamnet.onnx"
+}
+$exe=Join-Path $PSScriptRoot 'AutoClip.exe'
+if(!(Test-Path $exe)){throw 'Use the extracted ZIP for setup.'}
+& $exe --check-health
 if($LASTEXITCODE){throw 'Missing FFmpeg tools'}

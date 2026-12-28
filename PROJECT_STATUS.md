@@ -1,10 +1,10 @@
 # Raptor AutoClip
 
-État : Alpha Windows x64 portable 0.1.0-alpha.1
+État : Alpha Windows x64 portable 0.1.0-alpha.2
 Priorité : 1
 Difficulté : 5/5
 Technologies : C# · .NET 10 LTS · Avalonia UI · MVVM partiel · xUnit
-Progression : 11 tests réussis, recette partielle
+Progression : 15 tests réussis, recette partielle
 Compatibilité : Manifeste de développement validé
 Mise à jour : 2026-12-28
 
@@ -25,6 +25,10 @@ Dépôt public [raptorzenith/Raptor-AutoClip](https://github.com/raptorzenith/Ra
 
 Recette 11/11. L’analyse après annulation au premier bloc reprend les deux blocs suivants sur 90 s. Recherche de mentions de rire avec contexte testée sur texte synthétique, sans classification sonore. Heure synthétique RMS en 6,56 s. Le ZIP embarque .NET et les notices. Installation isolée des outils depuis les archives vérifiées, contrôle de santé et validation du schéma épinglé. Réexécuter scripts/Package.ps1 après restauration verrouillée. Le workflow publie les tags alpha conformes en préversion uniquement.
 
+## Alpha 2
+
+15/15 avec AUTOCLIP_YAMNET et les scénarios multimédias. Modèle vérifié sur silence, six séries d’impulsions vocalisées synthétiques et voix SAPI (score maximal 0,00056). Aucun rire suggéré sur ces témoins. Tests positifs par scores simulés, regroupement des pics, conservation du contexte, lecture d’index v1 et rejet d’un modèle altéré. Pas de corpus réel évalué. L’heure de test RMS sans modèles prend 6,73 s. Recette des deux formats et limites dans RAPTOR_HUB_STATUS.md.
+
 ## Reprise
 
-Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter sauvegarde du cadre et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Code sous licence MIT. Voir les limites de la préversion.
+Mesurer précision, rappel et doublons sur un corpus de rires annoté et autorisé. Tester les machines 8/16 Go, le cadrage persistant et les PTS décalés. Revoir la source du paquet avec le Hub avant installation gérée.

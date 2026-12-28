@@ -2,15 +2,21 @@
 
 [Français](README.fr.md) · [Test evidence](PROJECT_STATUS.md) · [Roadmap](ROADMAP.md)
 
-Windows x64 development alpha for local recordings. Suggestions indicate energy rises, not confirmed laughter.
+Windows x64 development alpha for local recordings. Review energy peaks and optional laughter suggestions by ear.
 
 ## Windows x64 portable alpha
 
-[Download the prerelease](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.1), compare Get-FileHash with SHA256SUMS.txt and extract the unsigned ZIP into a new writable directory. .NET is included. No administrator access needed.
+[Download the prerelease](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.2), compare Get-FileHash with SHA256SUMS.txt and extract the unsigned ZIP into a new writable directory. .NET is included. No administrator access needed.
 
 If FFmpeg, ffprobe and ffplay are not on PATH, run `./Install-Tools.ps1` from PowerShell in that directory. Use `./Install-Tools.ps1 -Speech` to include whisper.cpp and the multilingual tiny model. Only this optional script downloads components. To supply verified files locally add `-OfflineFolder D:\Tools` with ff.zip, w.zip and tiny.bin matching the script hashes.
 
 Launch AutoClip.exe, switch to EN and select tools/whisper/tiny.bin for transcription. Reopen with matching settings to resume. Clearing temporary clips also clears checkpoints. Search matches transcript text even without an energy peak. To upgrade, use a fresh directory and keep the previous one for rollback. Remove the extracted directory to uninstall. Local data stays in %LOCALAPPDATA%\Raptor\raptor-autoclip.
+
+## Experimental laughter detection
+
+Run `./Install-Tools.ps1 -Laughs` in the extracted ZIP, optionally with `-Speech`. Include yamnet.onnx in offline setup files. Restart AutoClip, enable Laugh detection, analyze and select Possible laughs. This works without transcripts. Default threshold 60/100, minimum 40 for laughter. Scores are uncalibrated. If available, the previous transcript segment may extend the lead-in to 20 seconds. Real laughter accuracy has not been evaluated.
+
+The standalone EXE requires FFmpeg and ffprobe on PATH. Optional model location is tools/yamnet.onnx next to the executable. Prefer the ZIP for first setup.
 
 ## From source
 
@@ -22,7 +28,7 @@ No uploads. Purging temporary speech files keeps exports and local indexes, whic
 
 ## Raptor Hub
 
-`raptor-autoclip` runs independently. The [development manifest](raptor.json) has no packages. See [integration status](RAPTOR_HUB_STATUS.md).
+`raptor-autoclip` runs independently. The [manifest](raptor.json) lists ZIP and EXE builds. The Hub still requires source approval. See [integration status](RAPTOR_HUB_STATUS.md).
 
 [MIT License](LICENSE) for AutoClip. External tools and models retain their own licenses.
 

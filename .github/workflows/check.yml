@@ -27,8 +27,12 @@ jobs:
           node scripts/validate.mjs ../../raptor.json
       - run: dotnet restore --locked-mode
       - run: dotnet build -c Release --no-restore
-      - run: dotnet test -c Release --no-build --filter "FullyQualifiedName~DomainTests|FullyQualifiedName~RejectUrl"
-      - name: Build and verify Windows ZIP
+      - run: dotnet test -c Release --no-build --filter "FullyQualifiedName~DomainTests|FullyQualifiedName~LaughterTests|FullyQualifiedName~RejectUrl"
+      - name: Fetch pinned Hub contract for isolated validation
+        run: |
+          Invoke-WebRequest 'https://raw.githubusercontent.com/raptorzenith/Raptor-Hub/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/Core.cs' -OutFile local/Core.cs
+          if ((Get-FileHash local/Core.cs).Hash -ne 'B00C072D5D4544318E51823B0B9261DEACCD7BC1ABED11F66E55AB434351E48F') { throw 'Hub contract' }
+      - name: Build and verify Windows ZIP and EXE
         id: package
         run: ./scripts/Package.ps1
       - uses: actions/upload-artifact@v4
@@ -54,4 +58,4 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS.txt
           test "$GITHUB_REF_NAME" = "v$(jq -r .version raptor.json)"
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Raptor AutoClip $GITHUB_REF_NAME" --notes-file CHANGELOG.md *.zip raptor.json SHA256SUMS.txt CHANGELOG.md
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Raptor AutoClip $GITHUB_REF_NAME" --notes-file CHANGELOG.md *.zip *.exe raptor.json SHA256SUMS.txt CHANGELOG.md

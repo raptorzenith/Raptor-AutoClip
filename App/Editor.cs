@@ -27,12 +27,13 @@ public sealed class Editor
         Current = project;
     }
 
-    public async Task Analyze(int track, string model, string lang, int threshold, IProgress<int> progress, CancellationToken ct)
+    public async Task Analyze(int track, string model, string lang, int threshold, IProgress<int> progress, CancellationToken ct, bool laughter = false)
     {
         var source = Source!;
         var identity = JsonSerializer.SerializeToUtf8Bytes(new
         {
-            Version = 1,
+            Version = 2,
+            Detector = laughter ? Laughter.Hash : null,
             source,
             track,
             model,
@@ -40,7 +41,7 @@ public sealed class Editor
             ModelTime = File.Exists(model) ? File.GetLastWriteTimeUtc(model).Ticks : 0
         });
         string checkpoint = Path.Combine(Media.Cache, Convert.ToHexString(SHA256.HashData(identity)) + ".resume");
-        var analysis = await Media.Analyze(source, track, model, lang, progress, ct, checkpoint);
+        var analysis = await Media.Analyze(source, track, model, lang, progress, ct, checkpoint, laughter ? Laughter.Model : null);
         ct.ThrowIfCancellationRequested();
         Reselect(threshold, new(1, source, track, lang, model, analysis, []));
         if (File.Exists(checkpoint)) File.Delete(checkpoint);

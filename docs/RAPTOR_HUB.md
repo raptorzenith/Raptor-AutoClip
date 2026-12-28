@@ -17,3 +17,9 @@
 Le manifeste pilote la version MSBuild. --version, --raptor-info, --help et --check-health sont disponibles. Ce dernier contrôle la présence de ffmpeg et ffprobe dans le PATH. Succès 0, dépendance absente 1, argument inconnu 2. Lancement par scripts/Start.cmd après restauration. Les sous-dossiers data et cache contiennent respectivement les index JSON v1 avec copie .bak et les extraits temporaires. Pas de mise à jour, réparation ou désinstallation gérée. Conserver data lors du remplacement du code.
 
 La version du ZIP, du tag et de la préversion provient de raptor.json. Vérifier SHA256SUMS.txt et la provenance GitHub avant extraction. Retrait, réparation et retour arrière manuels dans un dossier distinct. Conserver data. Les fichiers .resume du cache contiennent les mesures et la transcription partielle. Aucune migration du format d’index v1.
+
+## 0.1.0-alpha.2 · revue requise
+
+Deux paquets Windows x64. Le ZIP contient le script d’installation facultatif. L’EXE monofichier intègre .NET, les bibliothèques natives extraites par le runtime au lancement, le manifeste et les notices (--notices). --check-health lance les outils FFmpeg et ffprobe avec -version et teste YAMNet sur du silence si le fichier est présent. Lancement autonome possible sous le nom raptor-autoclip.exe.
+
+Pour la revue du catalogue, utiliser l’EXE de la release, la taille et le SHA-256 publiés, le canal Alpha et la plateforme win-x64 du modèle Product. L’identifiant reste raptor-autoclip et le type du manifeste desktop. Le Hub épinglé ne reconnaît pas cette source dans ApprovedSource. Aucune inscription ni action gérée. Le champ launchable décrit le démarrage autonome.

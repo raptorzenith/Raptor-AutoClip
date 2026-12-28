@@ -11,3 +11,7 @@ Préparation du manifeste de développement. Contrôle structurel via le validat
 ## Préversion 0.1.0-alpha.1 · 2026-12-28
 
 Manifeste 1.0 validé, ZIP Windows x64 portable à extraire manuellement. Mode hors ligne après préparation des dépendances. Version et manifeste lus depuis le ZIP extrait. Installation, lancement, mises à jour et retrait par le Hub désactivés. Ni signature ni inscription au catalogue. Tests VM et revue toujours requis.
+
+## 0.1.0-alpha.2 · 2026-12-28 · compatibilité partielle
+
+Schéma 1.0 validé. EXE portable et ZIP. Identifiant, version et notices lus dans une copie renommée raptor-autoclip.exe. Test isolé avec le fichier Core.cs officiel épinglé, refus de la source attendu et observé. En attente de revue de la source, du catalogue signé et d’une recette avec le Hub en VM. Aucune modification du Hub, du catalogue ou de la découverte.

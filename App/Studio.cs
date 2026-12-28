@@ -23,7 +23,7 @@ public class Studio : Window
     readonly NumericUpDown start = Number(0, 0, 999999), end = Number(8, 0, 999999),
         threshold = Number(60, 1, 100), focus = Number(50, 0, 100);
     readonly TextBox search = new() { Width = 220, Watermark = "rires / laughter…" };
-    readonly CheckBox subtitles = new(), rights = new(), chronological = new();
+    readonly CheckBox laughter = new(), onlyLaughs = new(), subtitles = new(), rights = new(), chronological = new();
     readonly ProgressBar bar = new() { Maximum = 100, Height = 5, Foreground = Brushes.Red };
     readonly Wave wave = new() { Height = 74 };
     readonly TextBlock modelLabel = Label("");
@@ -100,6 +100,9 @@ public class Studio : Window
             if (file != null) model = file;
             ModelLabel();
         })), Button("Audio seul", "Audio only", () => { model = ""; ModelLabel(); }));
+        laughter.Content = L("Détection des rires · YAMNet (expérimental)", "Laugh detection · YAMNet (experimental)");
+        laughter.IsEnabled = File.Exists(Laughter.Model);
+        Row(laughter, L("Installation : Install-Tools.ps1 -Laughs", "Setup: Install-Tools.ps1 -Laughs"));
         body.Children.Add(modelLabel);
         body.Children.Add(wave);
         Heading("03   Sélection", "03   Selection");
@@ -107,7 +110,9 @@ public class Studio : Window
         chronological.IsCheckedChanged += (_, _) => Refresh();
         search.TextChanged += (_, _) => Refresh();
         Row(L("Rechercher dans le texte", "Search transcript"), search);
-        Row(chronological, Button("Écouter", "Listen", () => Run(ct => editor.Listen(Plan(), ct))),
+        onlyLaughs.Content = L("Rires possibles", "Possible laughs");
+        onlyLaughs.IsCheckedChanged += (_, _) => Refresh();
+        Row(onlyLaughs, chronological, Button("Écouter", "Listen", () => Run(ct => editor.Listen(Plan(), ct))),
             Button("Repère manuel", "Manual marker", () => { cards.SelectedIndex = -1; context.Text = ""; }));
         cards.SelectionChanged += (_, _) =>
         {
@@ -140,7 +145,7 @@ public class Studio : Window
     }
 
     void Translate() { foreach (var f in translations) f(); ModelLabel(); }
-    void ModelLabel() => modelLabel.Text = File.Exists(model) ? Path.GetFileName(model) : T("RMS uniquement · choisir un modèle local pour le texte", "RMS only · choose a local model for speech");
+    void ModelLabel() => modelLabel.Text = File.Exists(model) ? Path.GetFileName(model) : T("Sans transcription · choisir un modèle local pour le texte", "No transcript · choose a local model for speech");
     async Task<string?> Pick(params string[] patterns)
     {
         var files = await StorageProvider.OpenFilePickerAsync(new() { FileTypeFilter = [new FilePickerFileType(string.Join(", ", patterns)) { Patterns = patterns }] });
@@ -188,7 +193,7 @@ public class Studio : Window
             {
                 bar.Value = p;
                 if (job != null) status.Text = $"{p}% · ≈ {timer.Elapsed.TotalSeconds * (100 - p) / Math.Max(1, p):F0} s";
-            }), ct);
+            }), ct, laughter.IsChecked == true);
         Refresh();
     }
     void ClearFrames()
@@ -224,9 +229,16 @@ public class Studio : Window
         cards.SelectedIndex = -1;
         var p = editor.Current;
         ordered = chronological.IsChecked == true ? p?.Clips.OrderBy(c => c.Start).ToList() ?? [] : p?.Clips ?? [];
-        if (p != null && !string.IsNullOrWhiteSpace(search.Text)) ordered = p.Analysis.Search(search.Text).ToList();
+        if (p != null && onlyLaughs.IsChecked == true)
+        {
+            ordered = p.Analysis.Reactions((int)(threshold.Value ?? 60));
+            if (!string.IsNullOrWhiteSpace(search.Text)) ordered = ordered.Where(c => p.Analysis.Context(c).Contains(search.Text.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+            if (chronological.IsChecked == true) ordered = ordered.OrderBy(c => c.Start).ToList();
+        }
+        else if (p != null && !string.IsNullOrWhiteSpace(search.Text)) ordered = p.Analysis.Search(search.Text).ToList();
         cards.ItemsSource = ordered.Select((c, i) => $"{i + 1:00}   {(c.Pinned ? "★" : "")} {c.Score}/100   {Media.Seconds(c.Start)} – {Media.Seconds(c.End)} s    {c.Reason}    {p!.Analysis.Context(c)}").ToArray();
         if (ordered.Count > 0) cards.SelectedIndex = 0;
+        else if (onlyLaughs.IsChecked == true) context.Text = T("Aucun rire au seuil choisi. Vérifier le modèle et relancer l’analyse avec la détection activée.", "No laughs at this threshold. Check the model and analyze with detection enabled.");
         wave.Values = p?.Analysis.Energy ?? [];
         wave.InvalidateVisual();
     }
