@@ -18,3 +18,5 @@ Aucun transfert. Le dossier local décrit dans [l’intégration](docs/RAPTOR_HU
 ## Raptor Hub
 
 `raptor-autoclip` fonctionne indépendamment du Hub. [Manifeste de développement](raptor.json) sans paquet. [Limites](RAPTOR_HUB_STATUS.md).
+
+[Licence MIT](LICENSE) pour AutoClip. Les outils et modèles externes conservent leurs licences.

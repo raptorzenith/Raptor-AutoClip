@@ -19,4 +19,4 @@ Windows x64, i5-12400F, 32 Go, SDK 10.0.401. Restauration verrouillée, audit Nu
 
 ## Reprise
 
-Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter aperçus côte à côte, sauvegarde du cadre, reprise par bloc et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Aucune diffusion publique tant que la licence reste à confirmer et la recette incomplète.
+Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter aperçus côte à côte, sauvegarde du cadre, reprise par bloc et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Code sous licence MIT. Recette requise avant distribution binaire.

@@ -1,6 +1,6 @@
 # Raptor AutoClip — choix à valider
 
-Revue documentaire du 28 décembre 2026. Aucune dépendance installée par cette préparation. Les publications et dépôts amont permettent de présélectionner ces composants. La licence du logiciel RAPTOR reste à choisir avant diffusion.
+Revue documentaire du 28 décembre 2026. Aucune dépendance installée par cette préparation. Les publications et dépôts amont permettent de présélectionner ces composants. Le code AutoClip est sous licence MIT.
 
 - [.NET 10 LTS](https://dotnet.microsoft.com/en-us/platform/support/policy) et [runtime](https://github.com/dotnet/runtime) sous MIT pour le cœur. Utiliser un correctif maintenu et vérifier les notices Windows.
 - [Avalonia](https://github.com/AvaloniaUI/Avalonia) cœur MIT, [paquet](https://www.nuget.org/packages/Avalonia) publié. Exclure les extensions commerciales tant que leurs conditions ne sont pas validées.

@@ -2,7 +2,7 @@
 
 [Schéma 1.0 épinglé](https://github.com/raptorzenith/Raptor-Catalog/blob/be00e36ad9a082272e4870dd1c1c536f52e78725/schemas/raptor.schema.json) · [Contrat du Hub](https://github.com/raptorzenith/Raptor-Hub/blob/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/docs/RAPTOR_HUB.md)
 
-`raptor-autoclip` · desktop · multimedia · cible Windows x64 · langues prévues FR/EN. Le canal alpha indique une intention. Version alpha locale, licence et dépôt non renseignés. Aucun paquet, aucune dépendance installée ou action disponible. Étudier FFmpeg et ffprobe en processus isolés, whisper.cpp local, index JSON atomique.
+`raptor-autoclip` · desktop · multimedia · cible Windows x64 · langues prévues FR/EN. Le canal alpha indique une intention. Alpha MIT, dépôt raptorzenith/Raptor-AutoClip. Aucun paquet, aucune dépendance installée ou action disponible. Étudier FFmpeg et ffprobe en processus isolés, whisper.cpp local, index JSON atomique.
 
 ## Cycle prévu
 

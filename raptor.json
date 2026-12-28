@@ -13,8 +13,8 @@
     "fr": "Extraire les temps forts d’un enregistrement autorisé et les décliner pour plusieurs écrans.",
     "en": "Find highlights in local recordings and frame them for different screens."
   },
-  "repository": null,
-  "license": null,
+  "repository": "raptorzenith/Raptor-AutoClip",
+  "license": "MIT",
   "platforms": [
     "windows-x64"
   ],
