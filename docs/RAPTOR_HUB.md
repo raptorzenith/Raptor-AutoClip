@@ -23,3 +23,7 @@ La version du ZIP, du tag et de la préversion provient de raptor.json. Vérifie
 Deux paquets Windows x64. Le ZIP contient le script d’installation facultatif. L’EXE monofichier intègre .NET, les bibliothèques natives extraites par le runtime au lancement, le manifeste et les notices (--notices). --check-health lance les outils FFmpeg et ffprobe avec -version et teste YAMNet sur du silence si le fichier est présent. Lancement autonome possible sous le nom raptor-autoclip.exe.
 
 Pour la revue du catalogue, utiliser l’EXE de la release, la taille et le SHA-256 publiés, le canal Alpha et la plateforme win-x64 du modèle Product. L’identifiant reste raptor-autoclip et le type du manifeste desktop. Le Hub épinglé ne reconnaît pas cette source dans ApprovedSource. Aucune inscription ni action gérée. Le champ launchable décrit le démarrage autonome.
+
+## Alpha 3 · fiche pour revue
+
+hub-review.json est une demande de revue non signée. Le champ product décrit le véritable EXE pour le contrat Product du Hub épinglé, avec URL GitHub, taille en octets, SHA-256, plateforme win-x64, type portable et canal Alpha. La fiche ne constitue pas un catalogue approuvé. Le test utilise directement Store.Valid et Product.Newer du Hub sur le paquet compilé. Product.Validate refuse toujours cette source. Aucun changement dans les dépôts Hub ou Catalog. Après approbation par leurs responsables, tester en VM le cycle complet et la conservation des données.

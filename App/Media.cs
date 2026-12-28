@@ -114,7 +114,7 @@ public static class Media
                 }
                 result.Energy.Add(10 * Math.Log10(Math.Max(1e-10, sum / 16000)));
             }
-            if (File.Exists(model) && pcm.Length > 0)
+            if (File.Exists(model) && pcm.Length > 0 && pcm.AsSpan().ContainsAnyExcept((byte)0))
             {
                 string wav = Path.Combine(Cache, Guid.NewGuid() + ".wav");
                 try
@@ -187,7 +187,7 @@ public static class Media
             await Run("ffmpeg", ct, ["-nostdin","-v","error","-n",..Input,"-ss",Seconds(clip.Start),"-i",source.Path,
                 "-t",Seconds(clip.End-clip.Start),"-map","0:V:0","-map",$"0:a:{track}?","-map_metadata","-1","-map_chapters","-1",
                 "-vf",FrameFilter(portrait,focus),
-                "-pix_fmt","yuv420p","-c:v","libx264","-preset","veryfast","-c:a","aac",temp]);
+                "-pix_fmt","yuv420p","-c:v","libx264","-preset","veryfast","-c:a","aac","-ar","48000","-b:a","128k","-aac_coder","fast",temp]);
             var check = await Probe(temp, ct);
             if (Math.Abs(check.Duration - (clip.End - clip.Start)) > 150000 || source.Tracks > 0 && check.Tracks != 1)
                 throw new InvalidDataException("Contrôle export / Output check");

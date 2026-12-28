@@ -21,7 +21,7 @@ public class Studio : Window
     readonly ComboBox track = new(), language = new() { ItemsSource = new[] { "auto", "fr", "en" }, SelectedIndex = 0 };
     readonly ComboBox ratio = new() { ItemsSource = new[] { "16:9 + 9:16", "16:9", "9:16" }, SelectedIndex = 0 };
     readonly NumericUpDown start = Number(0, 0, 999999), end = Number(8, 0, 999999),
-        threshold = Number(60, 1, 100), focus = Number(50, 0, 100);
+        laughThreshold = Number(DefaultLaughThreshold, 1, 100), threshold = Number(60, 1, 100), focus = Number(50, 0, 100);
     readonly TextBox search = new() { Width = 220, Watermark = "rires / laughter…" };
     readonly CheckBox laughter = new(), onlyLaughs = new(), subtitles = new(), rights = new(), chronological = new();
     readonly ProgressBar bar = new() { Maximum = 100, Height = 5, Foreground = Brushes.Red };
@@ -90,10 +90,10 @@ public class Studio : Window
         Heading("02   Analyse locale", "02   Local analysis");
         var analyze = Button("Analyser / reprendre", "Analyze / resume", () => Run(Analyze));
         analyze.Background = Brushes.Firebrick; analyze.Foreground = Brushes.White;
-        threshold.Increment = focus.Increment = 1;
-        Row(analyze, L("Seuil /100", "Threshold /100"), threshold, Button("Recalculer", "Rescore", () => Run(ct =>
+        laughThreshold.Increment = threshold.Increment = focus.Increment = 1;
+        Row(analyze, L("Seuil RMS /100", "RMS threshold /100"), threshold, Button("Recalculer", "Rescore", () => Run(ct =>
         {
-            editor.Reselect((int)threshold.Value!); Refresh(); return Task.CompletedTask;
+            editor.Reselect((int)threshold.Value!, laughThreshold: (int)laughThreshold.Value!); Refresh(); return Task.CompletedTask;
         })), Button("Modèle Whisper…", "Whisper model…", () => Run(async ct =>
         {
             var file = await Pick("*.bin");
@@ -102,7 +102,7 @@ public class Studio : Window
         })), Button("Audio seul", "Audio only", () => { model = ""; ModelLabel(); }));
         laughter.Content = L("Détection des rires · YAMNet (expérimental)", "Laugh detection · YAMNet (experimental)");
         laughter.IsEnabled = File.Exists(Laughter.Model);
-        Row(laughter, L("Installation : Install-Tools.ps1 -Laughs", "Setup: Install-Tools.ps1 -Laughs"));
+        Row(laughter, L("Seuil rire /100", "Laugh threshold /100"), laughThreshold, L("Installation : Install-Tools.ps1 -Laughs", "Setup: Install-Tools.ps1 -Laughs"));
         body.Children.Add(modelLabel);
         body.Children.Add(wave);
         Heading("03   Sélection", "03   Selection");
@@ -110,6 +110,7 @@ public class Studio : Window
         chronological.IsCheckedChanged += (_, _) => Refresh();
         search.TextChanged += (_, _) => Refresh();
         Row(L("Rechercher dans le texte", "Search transcript"), search);
+        laughThreshold.ValueChanged += (_, _) => { if (onlyLaughs.IsChecked == true) Refresh(); };
         onlyLaughs.Content = L("Rires possibles", "Possible laughs");
         onlyLaughs.IsCheckedChanged += (_, _) => Refresh();
         Row(onlyLaughs, chronological, Button("Écouter", "Listen", () => Run(ct => editor.Listen(Plan(), ct))),
@@ -193,7 +194,7 @@ public class Studio : Window
             {
                 bar.Value = p;
                 if (job != null) status.Text = $"{p}% · ≈ {timer.Elapsed.TotalSeconds * (100 - p) / Math.Max(1, p):F0} s";
-            }), ct, laughter.IsChecked == true);
+            }), ct, laughter.IsChecked == true, (int)laughThreshold.Value!);
         Refresh();
     }
     void ClearFrames()
@@ -231,7 +232,8 @@ public class Studio : Window
         ordered = chronological.IsChecked == true ? p?.Clips.OrderBy(c => c.Start).ToList() ?? [] : p?.Clips ?? [];
         if (p != null && onlyLaughs.IsChecked == true)
         {
-            ordered = p.Analysis.Reactions((int)(threshold.Value ?? 60));
+            ordered = p.Analysis.Reactions((int)(laughThreshold.Value ?? DefaultLaughThreshold))
+                .Select(r => p.Clips.FirstOrDefault(c => c.Pinned && c.Reason == r.Reason) ?? r).ToList();
             if (!string.IsNullOrWhiteSpace(search.Text)) ordered = ordered.Where(c => p.Analysis.Context(c).Contains(search.Text.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
             if (chronological.IsChecked == true) ordered = ordered.OrderBy(c => c.Start).ToList();
         }

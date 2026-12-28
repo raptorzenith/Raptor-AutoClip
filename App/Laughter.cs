@@ -24,7 +24,7 @@ public sealed class Laughter : IDisposable
         output = session.OutputMetadata.Single(x => x.Value.Dimensions.Last() == 521).Key;
     }
 
-    public float[] Detect(byte[] pcm, CancellationToken ct)
+    public float[] Detect(byte[] pcm, CancellationToken ct, bool suppress = true)
     {
         ct.ThrowIfCancellationRequested();
         if (pcm.Length == 0) return [];
@@ -41,6 +41,20 @@ public sealed class Laughter : IDisposable
             for (int i = 0; i < result.Length; i++)
                 for (int category = 13; category <= 18; category++)
                     result[i] = Math.Max(result[i], scores[i * 521 + category]);
+            // ESC-50 calibration: suppress stronger competing events and nearby crying.
+            // YAMNet frames advance by 480 ms, so four steps cover 1.92 s.
+            if (suppress)
+            {
+                for (int i = 0; i < result.Length; i++)
+                {
+                    float competing = 0;
+                    foreach (int k in new[] { 19, 20, 21, 22, 42, 44, 58, 62 })
+                        competing = Math.Max(competing, scores[521 * i + k]);
+                    if (competing > result[i]) result[i] = 0;
+                    for (int j = Math.Max(0, i - 4); j <= Math.Min(result.Length - 1, i + 4); j++)
+                        if (scores[j * 521 + 19] >= .25f || scores[j * 521 + 20] >= .25f) result[i] = 0;
+                }
+            }
             return result;
         }
         catch (OnnxRuntimeException) when (ct.IsCancellationRequested) { throw new OperationCanceledException(ct); }

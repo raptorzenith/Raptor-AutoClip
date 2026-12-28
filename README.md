@@ -6,7 +6,7 @@ Windows x64 development alpha for local recordings. Review energy peaks and opti
 
 ## Windows x64 portable alpha
 
-[Download the prerelease](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.2), compare Get-FileHash with SHA256SUMS.txt and extract the unsigned ZIP into a new writable directory. .NET is included. No administrator access needed.
+[Download the prerelease](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.3), compare Get-FileHash with SHA256SUMS.txt and extract the unsigned ZIP into a new writable directory. .NET is included. No administrator access needed.
 
 If FFmpeg, ffprobe and ffplay are not on PATH, run `./Install-Tools.ps1` from PowerShell in that directory. Use `./Install-Tools.ps1 -Speech` to include whisper.cpp and the multilingual tiny model. Only this optional script downloads components. To supply verified files locally add `-OfflineFolder D:\Tools` with ff.zip, w.zip and tiny.bin matching the script hashes.
 
@@ -14,7 +14,7 @@ Launch AutoClip.exe, switch to EN and select tools/whisper/tiny.bin for transcri
 
 ## Experimental laughter detection
 
-Run `./Install-Tools.ps1 -Laughs` in the extracted ZIP, optionally with `-Speech`. Include yamnet.onnx in offline setup files. Restart AutoClip, enable Laugh detection, analyze and select Possible laughs. This works without transcripts. Default threshold 60/100, minimum 40 for laughter. Scores are uncalibrated. If available, the previous transcript segment may extend the lead-in to 20 seconds. Real laughter accuracy has not been evaluated.
+Run `./Install-Tools.ps1 -Laughs` in the extracted ZIP, optionally with `-Speech`. Include yamnet.onnx in offline setup files. Restart AutoClip, enable Laugh detection, analyze and select Possible laughs. This works without transcripts. Separate default thresholds are 10/100 for laughs and 60/100 for energy. Reanalyze older projects to apply the updated filter. Scores are uncalibrated. If available, the previous transcript segment may extend the lead-in to 20 seconds. On 113 held-out recordings, 13 of 21 laughs were detected with two false alarms. [Protocol and limitations (FR)](docs/VALIDATION_ALPHA3.md).
 
 The standalone EXE requires FFmpeg and ffprobe on PATH. Optional model location is tools/yamnet.onnx next to the executable. Prefer the ZIP for first setup.
 

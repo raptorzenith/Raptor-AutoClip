@@ -6,7 +6,7 @@ Alpha Windows x64 pour extraire deux cadrages d’un enregistrement autorisé. L
 
 ## Alpha portable Windows x64
 
-[Télécharger la préversion](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.2). Extraire le ZIP dans un nouveau dossier accessible en écriture. Comparer son empreinte avec SHA256SUMS.txt via Get-FileHash. L’archive n’est pas signée. .NET est inclus. Aucun droit administrateur nécessaire.
+[Télécharger la préversion](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.3). Extraire le ZIP dans un nouveau dossier accessible en écriture. Comparer son empreinte avec SHA256SUMS.txt via Get-FileHash. L’archive n’est pas signée. .NET est inclus. Aucun droit administrateur nécessaire.
 
 1. Si FFmpeg, ffprobe et ffplay sont déjà dans le PATH, passer directement à AutoClip.exe. Sinon, dans PowerShell depuis le dossier extrait, exécuter `./Install-Tools.ps1`. Avec `./Install-Tools.ps1 -Speech`, le script télécharge aussi whisper.cpp et le modèle multilingue tiny. Seul ce script optionnel contacte les fournisseurs. Les téléchargements sont vérifiés avant extraction.
 2. Pour une installation sans réseau, ajouter `-OfflineFolder D:\Outils` avec ff.zip (Gyan 9.1 Essentials), w.zip (whisper.cpp b5907 x64) et tiny.bin (ggml-tiny.bin). Voir [les empreintes et provenances](docs/DEPENDENCIES.md) et le script. Si les scripts sont bloqués, utiliser les programmes officiels déjà installés via le PATH.
@@ -15,7 +15,7 @@ Alpha Windows x64 pour extraire deux cadrages d’un enregistrement autorisé. L
 
 ## Détection expérimentale des rires
 
-Dans le ZIP extrait, lancer `./Install-Tools.ps1 -Laughs` (ajouter `-Speech` pour Whisper). En mode hors ligne, fournir aussi yamnet.onnx dans le dossier des archives. Redémarrer AutoClip, cocher **Détection des rires**, analyser puis filtrer **Rires possibles**. Le modèle analyse le son même sans texte. Le seuil initial est de 60/100, avec un plancher de 40 pour les rires. Les scores ne sont pas des probabilités calibrées. Si le début de la phrase précédente est disponible, le contexte peut remonter à 20 s. Vérifier à l’écoute avant d’épingler. La détection sur de vrais rires reste à évaluer.
+Dans le ZIP extrait, lancer `./Install-Tools.ps1 -Laughs` (ajouter `-Speech` pour Whisper). En mode hors ligne, fournir aussi yamnet.onnx dans le dossier des archives. Redémarrer AutoClip, cocher **Détection des rires**, analyser puis filtrer **Rires possibles**. Le modèle analyse le son même sans texte. Le seuil de rire initial est de 10/100 et le seuil RMS de 60/100. Augmenter le premier pour réduire les suggestions. Relancer l’analyse des anciens projets pour appliquer le nouveau filtre. Les scores ne sont pas des probabilités calibrées. Si le début de la phrase précédente est disponible, le contexte peut remonter à 20 s. Vérifier à l’écoute avant d’épingler. Sur 113 extraits réservés au test, 13 rires sur 21 ont été trouvés, avec deux fausses alertes. [Méthode et limites](docs/VALIDATION_ALPHA3.md).
 
 L’EXE autonome est destiné aux postes avec FFmpeg et ffprobe sur le PATH. Il recherche le modèle facultatif dans tools/yamnet.onnx à côté de l’exécutable. Pour une première installation, préférer le ZIP qui contient le script et les notices.
 

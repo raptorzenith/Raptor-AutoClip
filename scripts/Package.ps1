@@ -53,7 +53,9 @@ if((& $managed --version) -ne $m.version -or ((& $managed --raptor-info | Conver
 Copy-Item $managed "$out/$standalone"
 
 Copy-Item raptor.json,CHANGELOG.md -Destination $out
-dotnet run --project scripts/HubContract -- "$out/$standalone"
+dotnet restore scripts/HubContract --locked-mode
+if($LASTEXITCODE){throw 'Hub test restore'}
+dotnet run --no-restore --project scripts/HubContract -- "$out/$standalone"
 if($LASTEXITCODE){throw 'Hub contract'}
 Get-ChildItem $out -File | ForEach-Object {"$((Get-FileHash $_.FullName).Hash)  $($_.Name)"} | Set-Content "$out/SHA256SUMS.txt" -Encoding ascii
 if($env:GITHUB_OUTPUT){"folder=$out" | Add-Content $env:GITHUB_OUTPUT}

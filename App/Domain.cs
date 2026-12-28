@@ -12,17 +12,17 @@ public record Analysis(long Duration, List<double> Energy, List<Cue> Words)
         for (int i = 0; i < frames.Length; i++)
         {
             long center = from + (i + 1) * 480_000L;
-            if (center < blockStart || center >= Duration || !float.IsFinite(frames[i]) || frames[i] < .4f) continue;
+            if (center < blockStart || center >= Duration || !float.IsFinite(frames[i]) || frames[i] < .01f) continue;
             int value = (int)Math.Round(100 * Math.Clamp(frames[i], 0, 1));
             long bin = center / Second;
             Laughs[bin] = Math.Max(value, Laughs.GetValueOrDefault(bin));
         }
     }
 
-    public List<Clip> Reactions(int threshold = 60)
+    public List<Clip> Reactions(int threshold = DefaultLaughThreshold)
     {
         var clips = new List<Clip>();
-        foreach (var hit in Laughs.Where(x => x.Value >= Math.Max(40, threshold)).OrderByDescending(x => x.Value).ThenBy(x => x.Key))
+        foreach (var hit in Laughs.Where(x => x.Value >= Math.Max(1, threshold)).OrderByDescending(x => x.Value).ThenBy(x => x.Key))
         {
             long at = hit.Key * Second;
             if (at < 0 || at >= Duration) continue;
@@ -37,6 +37,7 @@ public record Analysis(long Duration, List<double> Energy, List<Cue> Words)
     static bool Overlap(Clip a, Clip b) => Math.Min(a.End, b.End) - Math.Max(a.Start, b.Start) >
         .6 * (Math.Max(a.End, b.End) - Math.Min(a.Start, b.Start));
 
+    public const int DefaultLaughThreshold = 10;
     public const long Second = 1_000_000;
     public static int Fuse(double audio, double? speech = null) =>
         (int)Math.Round(100 * (30 * audio + 20 * (speech ?? 0)) / (speech.HasValue ? 50 : 30));
@@ -70,7 +71,7 @@ public record Analysis(long Duration, List<double> Energy, List<Cue> Words)
             yield return new(Math.Max(0, cue.Start - 12 * Second), Math.Min(Duration, cue.End + 8 * Second), 0, "✎ " + cue.Text);
     }
 
-    public List<Clip> Select(int threshold = 60, int before = 12, int after = 8)
+    public List<Clip> Select(int threshold = 60, int before = 12, int after = 8, int laughThreshold = DefaultLaughThreshold)
     {
         var scores = new int[Energy.Count];
         for (int i = 1; i < Energy.Count; i++)
@@ -92,7 +93,7 @@ public record Analysis(long Duration, List<double> Energy, List<Cue> Words)
             if (match < 0) result.Add(clip);
             else result[match] = result[match] with { Reason = result[match].Reason + $" + {i}s" };
         }
-        foreach (var reaction in Reactions(threshold))
+        foreach (var reaction in Reactions(laughThreshold))
         {
             int index = result.FindIndex(c => Overlap(c, reaction));
             if (index < 0) result.Add(reaction);

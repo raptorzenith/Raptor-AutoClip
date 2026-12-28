@@ -17,3 +17,7 @@ Pour le catalogue cloné dans local/catalog, se placer dans ce dossier puis exé
 ## Alpha 2
 
 Définir AUTOCLIP_YAMNET avec le chemin absolu du modèle vérifié pour activer le test ONNX. Préparer local/Core.cs depuis https://raw.githubusercontent.com/raptorzenith/Raptor-Hub/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/Core.cs comme dans le workflow avant scripts/Package.ps1. Le projet isolé scripts/HubContract contrôle l’empreinte du code source, puis appelle Product.Validate sur le fichier et son URL. Un refus est attendu à cette révision. Ne pas modifier le valideur. Requalifier à chaque changement de contrat.
+
+## Alpha 3
+
+Ajouter local/Storage.cs depuis la même révision que Core.cs, comme dans le workflow. Les deux fichiers sont contrôlés par empreinte. Seul le projet de test du Hub dépend de Microsoft.Data.Sqlite 10.0.16. Utiliser dotnet restore --locked-mode puis scripts/Package.ps1. Voir [le protocole de validation](VALIDATION_ALPHA3.md) pour les variables du corpus. Les tests de corpus et de médias doivent être activés localement. Un retour immédiat sans variable ne constitue pas un essai sur enregistrement.

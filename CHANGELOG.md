@@ -1,5 +1,15 @@
 # Raptor AutoClip
 
+## 0.1.0-alpha.3 · Windows x64 · Préversion
+
+Extraire le ZIP dans un nouveau dossier et exécuter `./Install-Tools.ps1 -Laughs -Speech` dans PowerShell. Activer la détection et sélectionner tools/whisper/tiny.bin. Relancer les anciennes analyses. Les épingles sont conservées.
+
+- Seuils distincts pour le rire (10) et l’énergie (60). Filtrage des pleurs et des sons concurrents. Sur 113 extraits de test ESC-50, 13 vrais rires sur 21 retrouvés et 2 fausses alertes. Résultat limité à ce panel. Aucun enregistrement distribué.
+- Vérification sur une heure synthétique avec un rire réel. Épinglage sans doublon et encodage AAC 48 kHz.
+- ZIP et EXE autonomes non signés. FFmpeg reste nécessaire. hub-review.json contient la fiche de revue de l’EXE. Installation par Raptor Hub en attente d’approbation de la source.
+
+**English** — extract the ZIP, run `./Install-Tools.ps1 -Laughs -Speech` and enable laughter detection. Separate thresholds, improved crying suppression and 48 kHz AAC exports. Held-out test results are specific to this sample. Unsigned alpha, standalone use only pending Hub review.
+
 ## 0.1.0-alpha.2 · Windows x64 · Préversion
 
 **Première installation** — extraire le ZIP puis exécuter `./Install-Tools.ps1 -Laughs -Speech` dans PowerShell. Lancer AutoClip.exe, activer la détection et choisir tools/whisper/tiny.bin pour la transcription. La détection des rires fonctionne aussi sans Whisper.

@@ -1,10 +1,10 @@
 # Raptor AutoClip
 
-État : Alpha Windows x64 portable 0.1.0-alpha.2
+État : Alpha Windows x64 portable 0.1.0-alpha.3
 Priorité : 1
 Difficulté : 5/5
 Technologies : C# · .NET 10 LTS · Avalonia UI · MVVM partiel · xUnit
-Progression : 15 tests réussis, recette partielle
+Progression : 17 tests réussis, recette partielle
 Compatibilité : Manifeste de développement validé
 Mise à jour : 2026-12-28
 
@@ -29,6 +29,12 @@ Recette 11/11. L’analyse après annulation au premier bloc reprend les deux bl
 
 15/15 avec AUTOCLIP_YAMNET et les scénarios multimédias. Modèle vérifié sur silence, six séries d’impulsions vocalisées synthétiques et voix SAPI (score maximal 0,00056). Aucun rire suggéré sur ces témoins. Tests positifs par scores simulés, regroupement des pics, conservation du contexte, lecture d’index v1 et rejet d’un modèle altéré. Pas de corpus réel évalué. L’heure de test RMS sans modèles prend 6,73 s. Recette des deux formats et limites dans RAPTOR_HUB_STATUS.md.
 
+## Alpha 3
+
+17/17 sur la recette locale Release complète avec AUTOCLIP_ESC, AUTOCLIP_YAMNET, AUTOCLIP_HOUR, AUTOCLIP_MEDIA, AUTOCLIP_MODEL, AUTOCLIP_SPEECH et AUTOCLIP_CHECK_FR. [Résultats ESC-50 et limites](docs/VALIDATION_ALPHA3.md). La vidéo d’une heure avec un rire réel à 1 799 s donne une proposition, la phrase précédente, une épingle après réouverture et le rire dans les deux exports. Analyse en 20,15 s dans la suite complète, sur une piste essentiellement silencieuse. RMS seul sur la vidéo distincte en 8,12 s. Test flash et bip à 1 000 ms dans les deux sorties.
+
+Nouvelle fiche de revue du Hub, contrôle de taille, empreinte et ordre des versions. Voir RAPTOR_HUB_STATUS.md. Aucune inscription au catalogue.
+
 ## Reprise
 
-Mesurer précision, rappel et doublons sur un corpus de rires annoté et autorisé. Tester les machines 8/16 Go, le cadrage persistant et les PTS décalés. Revoir la source du paquet avec le Hub avant installation gérée.
+Valider sur des directs autorisés annotés avec conversations, musique de fond et bruit de jeu. Mesurer les faux positifs par heure, les doublons en continu et le temps de calcul sur 8 et 16 Go. Revoir la source du paquet avec le Hub avant installation gérée.

@@ -32,6 +32,8 @@ jobs:
         run: |
           Invoke-WebRequest 'https://raw.githubusercontent.com/raptorzenith/Raptor-Hub/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/Core.cs' -OutFile local/Core.cs
           if ((Get-FileHash local/Core.cs).Hash -ne 'B00C072D5D4544318E51823B0B9261DEACCD7BC1ABED11F66E55AB434351E48F') { throw 'Hub contract' }
+          Invoke-WebRequest 'https://raw.githubusercontent.com/raptorzenith/Raptor-Hub/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/Storage.cs' -OutFile local/Storage.cs
+          if ((Get-FileHash local/Storage.cs).Hash -ne '63EB423F31C8DA4157E8D029C8AC8D88901279D9093723ACF04D595E22E54387') { throw 'Hub storage' }
       - name: Build and verify Windows ZIP and EXE
         id: package
         run: ./scripts/Package.ps1
@@ -58,4 +60,4 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS.txt
           test "$GITHUB_REF_NAME" = "v$(jq -r .version raptor.json)"
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Raptor AutoClip $GITHUB_REF_NAME" --notes-file CHANGELOG.md *.zip *.exe raptor.json SHA256SUMS.txt CHANGELOG.md
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Raptor AutoClip $GITHUB_REF_NAME" --notes-file CHANGELOG.md *.zip *.exe raptor.json hub-review.json SHA256SUMS.txt CHANGELOG.md

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "id": "raptor-autoclip",
   "name": "Raptor AutoClip",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "author": "RaptorZenith",
   "publisher": "RAPTOR",
   "type": "desktop",
@@ -27,19 +27,19 @@
   },
   "distribution": {
     "provider": "github-releases",
-    "releaseTag": "v0.1.0-alpha.2",
+    "releaseTag": "v0.1.0-alpha.3",
     "packages": [
       {
         "platform": "windows-x64",
         "format": "zip",
-        "filename": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.2.zip",
+        "filename": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.3.zip",
         "executable": "AutoClip.exe"
       },
       {
         "platform": "windows-x64",
         "format": "exe",
-        "filename": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.2.exe",
-        "executable": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.2.exe"
+        "filename": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.3.exe",
+        "executable": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.3.exe"
       }
     ]
   },
