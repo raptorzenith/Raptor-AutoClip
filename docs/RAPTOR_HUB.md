@@ -2,7 +2,7 @@
 
 [Schéma 1.0 épinglé](https://github.com/raptorzenith/Raptor-Catalog/blob/be00e36ad9a082272e4870dd1c1c536f52e78725/schemas/raptor.schema.json) · [Contrat du Hub](https://github.com/raptorzenith/Raptor-Hub/blob/23efc4cdfca9a04423eb7bd5266b1f5e0d26a3ac/docs/RAPTOR_HUB.md)
 
-`raptor-autoclip` · desktop · multimedia · cible Windows x64 · langues prévues FR/EN. Le canal alpha indique une intention. Alpha MIT, dépôt raptorzenith/Raptor-AutoClip. Aucun paquet, aucune dépendance installée ou action disponible. Étudier FFmpeg et ffprobe en processus isolés, whisper.cpp local, index JSON atomique.
+`raptor-autoclip` · desktop · multimedia · cible Windows x64 · langues prévues FR/EN. Canal alpha Windows x64. Alpha MIT, dépôt raptorzenith/Raptor-AutoClip. ZIP portable manuel, AutoClip.exe à la racine, .NET inclus. FFmpeg et ffprobe externes obligatoires pour les médias, ffplay pour écouter, Whisper facultatif. Aucune action automatique via le Hub.
 
 ## Cycle prévu
 
@@ -15,3 +15,5 @@
 ## Alpha locale 0.1.0-alpha.1
 
 Le manifeste pilote la version MSBuild. --version, --raptor-info, --help et --check-health sont disponibles. Ce dernier contrôle la présence de ffmpeg et ffprobe dans le PATH. Succès 0, dépendance absente 1, argument inconnu 2. Lancement par scripts/Start.cmd après restauration. Les sous-dossiers data et cache contiennent respectivement les index JSON v1 avec copie .bak et les extraits temporaires. Pas de mise à jour, réparation ou désinstallation gérée. Conserver data lors du remplacement du code.
+
+La version du ZIP, du tag et de la préversion provient de raptor.json. Vérifier SHA256SUMS.txt et la provenance GitHub avant extraction. Retrait, réparation et retour arrière manuels dans un dossier distinct. Conserver data. Les fichiers .resume du cache contiennent les mesures et la transcription partielle. Aucune migration du format d’index v1.

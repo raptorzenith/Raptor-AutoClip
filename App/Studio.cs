@@ -22,6 +22,7 @@ public class Studio : Window
     readonly ComboBox ratio = new() { ItemsSource = new[] { "16:9 + 9:16", "16:9", "9:16" }, SelectedIndex = 0 };
     readonly NumericUpDown start = Number(0, 0, 999999), end = Number(8, 0, 999999),
         threshold = Number(60, 1, 100), focus = Number(50, 0, 100);
+    readonly TextBox search = new() { Width = 220, Watermark = "rires / laughter…" };
     readonly CheckBox subtitles = new(), rights = new(), chronological = new();
     readonly ProgressBar bar = new() { Maximum = 100, Height = 5, Foreground = Brushes.Red };
     readonly Wave wave = new() { Height = 74 };
@@ -80,14 +81,14 @@ public class Studio : Window
         Row(new TextBlock { Text = "RAPTOR  /  AutoClip", FontSize = 26, FontWeight = FontWeight.Bold },
             Button("EN", "FR", () => { en = !en; Translate(); }),
             Button("Clair / sombre", "Light / dark", () => RequestedThemeVariant = ActualThemeVariant == ThemeVariant.Dark ? ThemeVariant.Light : ThemeVariant.Dark),
-            Button("Purger les extraits", "Purge temporary clips", () => Run(ct => Task.Run(Media.Purge, ct))));
+            Button("Purger extraits et reprises", "Clear clips and checkpoints", () => Run(ct => Task.Run(Media.Purge, ct))));
         Heading("01   Sources", "01   Sources");
         subtitles.Content = L("Sous-titres SRT", "SRT captions");
         rights.Content = L("Enregistrement autorisé", "Recording authorized");
         Row(rights, Button("Ouvrir…", "Open…", () => Run(Open)), L("Piste", "Track"), track, L("Langue", "Language"), language);
         body.Children.Add(source);
         Heading("02   Analyse locale", "02   Local analysis");
-        var analyze = Button("Analyser", "Analyze", () => Run(Analyze));
+        var analyze = Button("Analyser / reprendre", "Analyze / resume", () => Run(Analyze));
         analyze.Background = Brushes.Firebrick; analyze.Foreground = Brushes.White;
         threshold.Increment = focus.Increment = 1;
         Row(analyze, L("Seuil /100", "Threshold /100"), threshold, Button("Recalculer", "Rescore", () => Run(ct =>
@@ -104,6 +105,8 @@ public class Studio : Window
         Heading("03   Sélection", "03   Selection");
         chronological.Content = L("Chronologie", "Timeline");
         chronological.IsCheckedChanged += (_, _) => Refresh();
+        search.TextChanged += (_, _) => Refresh();
+        Row(L("Rechercher dans le texte", "Search transcript"), search);
         Row(chronological, Button("Écouter", "Listen", () => Run(ct => editor.Listen(Plan(), ct))),
             Button("Repère manuel", "Manual marker", () => { cards.SelectedIndex = -1; context.Text = ""; }));
         cards.SelectionChanged += (_, _) =>
@@ -170,6 +173,7 @@ public class Studio : Window
         track.ItemsSource = Enumerable.Range(1, s.Tracks).ToArray();
         track.SelectedIndex = s.Tracks == 0 ? -1 : editor.Current?.Track ?? 0;
         language.SelectedItem = editor.Current?.Language ?? "auto";
+        search.Text = "";
         model = editor.Current?.Model ?? "";
         end.Value = Math.Min(8, s.Duration / (decimal)Second); start.Value = 0;
         ModelLabel(); Refresh();
@@ -220,6 +224,7 @@ public class Studio : Window
         cards.SelectedIndex = -1;
         var p = editor.Current;
         ordered = chronological.IsChecked == true ? p?.Clips.OrderBy(c => c.Start).ToList() ?? [] : p?.Clips ?? [];
+        if (p != null && !string.IsNullOrWhiteSpace(search.Text)) ordered = p.Analysis.Search(search.Text).ToList();
         cards.ItemsSource = ordered.Select((c, i) => $"{i + 1:00}   {(c.Pinned ? "★" : "")} {c.Score}/100   {Media.Seconds(c.Start)} – {Media.Seconds(c.End)} s    {c.Reason}    {p!.Analysis.Context(c)}").ToArray();
         if (ordered.Count > 0) cards.SelectedIndex = 0;
         wave.Values = p?.Analysis.Energy ?? [];

@@ -36,6 +36,16 @@ public class DomainTests
         Assert.Equal(30_000_000, a.Words.Last().Start);
     }
 
+    [Fact]
+    public void SearchIncludesLeadInEvenWithoutPeak()
+    {
+        var a = new Analysis(20_000_000, [], [new(2_000_000, 4_000_000, "Avant"), new(6_000_000, 8_000_000, "[Rires]")]);
+        var clip = Assert.Single(a.Search("rires"));
+        Assert.Equal(0, clip.Start);
+        Assert.Equal("Avant [Rires]", a.Context(clip));
+        Assert.Empty(a.Search("absent"));
+    }
+
     [Theory]
     [InlineData(-90)]
     [InlineData(-10)]

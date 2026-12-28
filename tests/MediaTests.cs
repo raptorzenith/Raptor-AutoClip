@@ -10,6 +10,11 @@ public class MediaTests(ITestOutputHelper output)
     public async Task RejectUrl() => await Assert.ThrowsAsync<InvalidDataException>(
         () => Media.Probe("https://example.invalid/x.mp4", default));
 
+    sealed class Counter(Action<int> action) : IProgress<int>
+    {
+        public void Report(int value) => action(value);
+    }
+
     [Fact]
     public async Task Reference()
     {
@@ -25,6 +30,17 @@ public class MediaTests(ITestOutputHelper output)
                 "-c:v", "libx264", "-c:a", "aac", path);
             var hash = SHA256.HashData(File.ReadAllBytes(path));
             var source = await Media.Probe(path, default);
+            using var cancel = new CancellationTokenSource();
+            string partial = Path.Combine(dir.FullName, "progress.resume");
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Media.Analyze(source, 0, "", "auto",
+                new Counter(_ => cancel.Cancel()), cancel.Token, partial));
+            Assert.True(File.Exists(partial));
+            var reports = new List<int>();
+            var resumed = await Media.Analyze(source, 0, "", "auto", new Counter(reports.Add), default, partial);
+            Assert.Equal(2, reports.Count);
+            Assert.Equal(90, resumed.Energy.Count);
+            Assert.Equal(3, resumed.Select().Count);
+            File.Delete(partial);
             var times = new List<double>();
             for (int i = 0; i < 5; i++)
             {

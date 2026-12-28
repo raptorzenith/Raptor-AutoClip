@@ -1,10 +1,10 @@
 # Raptor AutoClip
 
-État : Alpha publique (sources) 0.1.0-alpha.1
+État : Alpha Windows x64 portable 0.1.0-alpha.1
 Priorité : 1
 Difficulté : 5/5
 Technologies : C# · .NET 10 LTS · Avalonia UI · MVVM partiel · xUnit
-Progression : 10 tests réussis, recette partielle
+Progression : 11 tests réussis, recette partielle
 Compatibilité : Manifeste de développement validé
 Mise à jour : 2026-12-28
 
@@ -21,6 +21,10 @@ Windows x64, i5-12400F, 32 Go, SDK 10.0.401. Restauration verrouillée, audit Nu
 
 Dépôt public [raptorzenith/Raptor-AutoClip](https://github.com/raptorzenith/Raptor-AutoClip) vérifié sans authentification. Licence MIT. Recette Release complète relancée, 10/10. Les six images PNG en mémoire (début, milieu, 100 ms avant la fin, deux ratios) ont les dimensions attendues. Test de déplacement horizontal, annulation et refus après changement de source. Contrôle visuel interactif restant. Dernière analyse de 3 600 secondes en 6,821 s, sans Whisper.
 
+## Alpha portable
+
+Recette 11/11. L’analyse après annulation au premier bloc reprend les deux blocs suivants sur 90 s. Recherche de mentions de rire avec contexte testée sur texte synthétique, sans classification sonore. Heure synthétique RMS en 6,56 s. Le ZIP embarque .NET et les notices. Installation isolée des outils depuis les archives vérifiées, contrôle de santé et validation du schéma épinglé. Réexécuter scripts/Package.ps1 après restauration verrouillée. Le workflow publie les tags alpha conformes en préversion uniquement.
+
 ## Reprise
 
-Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter sauvegarde du cadre, reprise par bloc et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Code sous licence MIT. Recette requise avant distribution binaire.
+Refaire la recette puis tester un rire annoté sur un enregistrement autorisé. La déduplication porte sur les segments. Le score affiché utilise seulement le RMS. Pas de classifieur de rire. Ajouter sauvegarde du cadre et validation PTS sur VFR, rotation et pistes décalées. Tester disque plein, clavier FR/EN, zoom, machines 8/16 Go et Hub. L’index utilise chemin, taille et date, sans empreinte intégrale des contenus. Code sous licence MIT. Voir les limites de la préversion.

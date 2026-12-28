@@ -7,3 +7,7 @@ Préparation du manifeste de développement. Contrôle structurel via le validat
 ## Contrôle local du 28 décembre 2026
 
 0.1.0-alpha.1, validation réussie via Node 22.23.2 et le validateur officiel épinglé. Révisions distantes des deux projets identiques aux références. Guides INTEGRATION absents de cette révision, profil de découverte provisoire. Fenêtre autonome, --version et --check-health vérifiés. Aucun paquet ni test réel dans le Hub. Voir PROJECT_STATUS.md pour la recette locale.
+
+## Préversion 0.1.0-alpha.1 · 2026-12-28
+
+Manifeste 1.0 validé, ZIP Windows x64 portable à extraire manuellement. Mode hors ligne après préparation des dépendances. Version et manifeste lus depuis le ZIP extrait. Installation, lancement, mises à jour et retrait par le Hub désactivés. Ni signature ni inscription au catalogue. Tests VM et revue toujours requis.

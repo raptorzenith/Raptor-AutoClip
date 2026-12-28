@@ -30,9 +30,20 @@ public sealed class Editor
     public async Task Analyze(int track, string model, string lang, int threshold, IProgress<int> progress, CancellationToken ct)
     {
         var source = Source!;
-        var analysis = await Media.Analyze(source, track, model, lang, progress, ct);
+        var identity = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            Version = 1,
+            source,
+            track,
+            model,
+            lang,
+            ModelTime = File.Exists(model) ? File.GetLastWriteTimeUtc(model).Ticks : 0
+        });
+        string checkpoint = Path.Combine(Media.Cache, Convert.ToHexString(SHA256.HashData(identity)) + ".resume");
+        var analysis = await Media.Analyze(source, track, model, lang, progress, ct, checkpoint);
         ct.ThrowIfCancellationRequested();
         Reselect(threshold, new(1, source, track, lang, model, analysis, []));
+        if (File.Exists(checkpoint)) File.Delete(checkpoint);
     }
 
     public void Reselect(int threshold, Project? updated = null)

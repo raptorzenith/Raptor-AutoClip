@@ -25,6 +25,7 @@ public static class Media
     public static string Seconds(long us) => (us / 1e6m).ToString(CultureInfo.InvariantCulture);
     public static string Tool(string name) => (Environment.GetEnvironmentVariable("PATH") ?? "")
         .Split(Path.PathSeparator).Where(Path.IsPathFullyQualified)
+        .Prepend(Path.Combine(AppContext.BaseDirectory, "tools", name == "whisper-cli" ? "whisper" : "ffmpeg"))
         .Select(d => Path.Combine(d, name + ".exe")).FirstOrDefault(File.Exists)
         ?? throw new FileNotFoundException(name + ".exe — PATH");
     public static async Task<byte[]> Run(string name, CancellationToken token, params string[] args)
@@ -80,13 +81,19 @@ public static class Media
     }
 
     public static async Task<Analysis> Analyze(Source source, int track, string model, string lang,
-        IProgress<int> progress, CancellationToken ct)
+        IProgress<int> progress, CancellationToken ct, string? checkpoint = null)
     {
         using var read = source.Lock();
         var result = new Analysis(source.Duration, [], []);
         if (source.Tracks == 0) return result;
         Directory.CreateDirectory(Cache);
-        for (long start = 0; start < source.Duration; start += 30 * Second)
+        if (checkpoint != null && File.Exists(checkpoint))
+        {
+            var saved = JsonSerializer.Deserialize<Analysis>(await File.ReadAllBytesAsync(checkpoint, ct));
+            if (saved?.Duration == source.Duration && saved.Energy.Count % 30 == 0 && saved.Energy.Count * Second < source.Duration)
+                result = saved;
+        }
+        for (long start = result.Energy.Count * Second; start < source.Duration; start += 30 * Second)
         {
             long from = Math.Max(0, start - 2 * Second);
             long length = Math.Min(source.Duration, start + 30 * Second) - from;
@@ -127,6 +134,16 @@ public static class Media
                     }
                 }
                 finally { File.Delete(wav); File.Delete(wav + ".json"); }
+            }
+            if (checkpoint != null && from + length < source.Duration)
+            {
+                string tmp = checkpoint + "." + Guid.NewGuid() + ".tmp";
+                try
+                {
+                    await File.WriteAllBytesAsync(tmp, JsonSerializer.SerializeToUtf8Bytes(result), ct);
+                    File.Move(tmp, checkpoint, true);
+                }
+                finally { File.Delete(tmp); }
             }
             progress.Report((int)((from + length) * 100 / source.Duration));
         }
@@ -181,6 +198,6 @@ public static class Media
     {
         if (!Directory.Exists(Cache)) return;
         foreach (var file in Directory.EnumerateFiles(Cache))
-            if (Regex.IsMatch(Path.GetFileName(file), @"^[0-9a-f-]{36}\.wav(\.json)?$")) File.Delete(file);
+            if (Regex.IsMatch(Path.GetFileName(file), @"^([0-9a-f-]{36}\.wav(\.json)?|[A-F0-9]{64}\.resume(\.[0-9a-f-]{36}\.tmp)?)$")) File.Delete(file);
     }
 }

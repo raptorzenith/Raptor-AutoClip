@@ -30,6 +30,13 @@ public record Analysis(long Duration, List<double> Energy, List<Cue> Words)
     public string Context(Clip clip) => string.Join(" ", Words
         .Where(w => w.End > clip.Start && w.Start < clip.End).Select(w => w.Text));
 
+    public IEnumerable<Clip> Search(string query)
+    {
+        if (string.IsNullOrWhiteSpace(query)) yield break;
+        foreach (var cue in Words.Where(c => c.Text.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase)))
+            yield return new(Math.Max(0, cue.Start - 12 * Second), Math.Min(Duration, cue.End + 8 * Second), 0, "✎ " + cue.Text);
+    }
+
     public List<Clip> Select(int threshold = 60, int before = 12, int after = 8)
     {
         var scores = new int[Energy.Count];

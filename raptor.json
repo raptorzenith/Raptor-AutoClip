@@ -7,7 +7,7 @@
   "publisher": "RAPTOR",
   "type": "desktop",
   "category": "multimedia",
-  "status": "development",
+  "status": "alpha",
   "channel": "alpha",
   "description": {
     "fr": "Extraire les temps forts d’un enregistrement autorisé et les décliner pour plusieurs écrans.",
@@ -26,20 +26,32 @@
     "screenshots": []
   },
   "distribution": {
-    "provider": "none",
-    "packages": []
+    "provider": "github-releases",
+    "releaseTag": "v0.1.0-alpha.1",
+    "packages": [
+      {
+        "platform": "windows-x64",
+        "format": "zip",
+        "filename": "RaptorAutoClip-Portable-x64-v0.1.0-alpha.1.zip",
+        "executable": "AutoClip.exe"
+      }
+    ]
   },
   "capabilities": {
-    "portable": false,
+    "portable": true,
     "installable": false,
     "launchable": false,
     "updatable": false,
     "uninstallable": false,
     "repairable": false,
     "requiresAdmin": false,
-    "offline": false
+    "offline": true
   },
-  "dependencies": [],
+  "dependencies": [
+    "FFmpeg + ffprobe (required)",
+    "ffplay (preview audio)",
+    "whisper.cpp + ggml model (optional)"
+  ],
   "links": {
     "documentation": "docs/RAPTOR_HUB.md",
     "changelog": "CHANGELOG.md"

@@ -4,7 +4,17 @@
 
 Alpha Windows x64 pour extraire deux cadrages d’un enregistrement autorisé. Le score indique une hausse sonore. Il ne prouve ni rire ni émotion.
 
-## Démarrer
+## Alpha portable Windows x64
+
+[Télécharger la préversion](https://github.com/raptorzenith/Raptor-AutoClip/releases/tag/v0.1.0-alpha.1). Extraire le ZIP dans un nouveau dossier accessible en écriture. Comparer son empreinte avec SHA256SUMS.txt via Get-FileHash. L’archive n’est pas signée. .NET est inclus. Aucun droit administrateur nécessaire.
+
+1. Si FFmpeg, ffprobe et ffplay sont déjà dans le PATH, passer directement à AutoClip.exe. Sinon, dans PowerShell depuis le dossier extrait, exécuter `./Install-Tools.ps1`. Avec `./Install-Tools.ps1 -Speech`, le script télécharge aussi whisper.cpp et le modèle multilingue tiny. Seul ce script optionnel contacte les fournisseurs. Les téléchargements sont vérifiés avant extraction.
+2. Pour une installation sans réseau, ajouter `-OfflineFolder D:\Outils` avec ff.zip (Gyan 9.1 Essentials), w.zip (whisper.cpp b5907 x64) et tiny.bin (ggml-tiny.bin). Voir [les empreintes et provenances](docs/DEPENDENCIES.md) et le script. Si les scripts sont bloqués, utiliser les programmes officiels déjà installés via le PATH.
+3. Lancer AutoClip.exe. Pour transcrire, choisir tools/whisper/tiny.bin. Après interruption, ouvrir la même source avec les mêmes paramètres et relancer l’analyse. La purge supprime aussi les reprises. La recherche parcourt tout le texte, y compris les segments sans pic. « Rires » trouve une mention écrite uniquement.
+4. Mettre à jour dans un nouveau dossier, conserver l’ancien pour revenir en arrière. Retirer le dossier décompressé pour désinstaller. Les index et sauvegardes restent dans %LOCALAPPDATA%\Raptor\raptor-autoclip. Le Hub ne gère pas cette archive.
+
+## Depuis les sources
+
 
 Installer .NET 10 SDK et placer ffmpeg, ffprobe et ffplay dans le PATH (H.264 libx264 et AAC). Pour transcrire, ajouter whisper-cli et choisir un modèle multilingue local. Voir [les versions testées](docs/DEPENDENCIES.md). Depuis la racine du dépôt, exécuter `dotnet restore --locked-mode` puis `./scripts/Start.ps1`.
 
